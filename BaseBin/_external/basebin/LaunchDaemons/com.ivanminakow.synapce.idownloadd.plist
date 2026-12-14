@@ -3,20 +3,18 @@
 <plist version="1.0">
 <dict>
 	<key>Label</key>
-	<string>com.opa334.Dopamine.startup</string>
+	<string>com.ivanminakow.synapce.idownloadd</string>
 	<key>ProgramArguments</key>
 	<array>
-		<string>@JBROOT@/basebin/jbctl</string>
-		<string>internal</string>
-		<string>startup</string>
+		<string>@JBROOT@/basebin/idownloadd</string>
 	</array>
 	<key>UserName</key>
 	<string>root</string>
 	<key>RunAtLoad</key>
 	<true/>
 	<key>KeepAlive</key>
-	<false/>
-	<key>ProcessType</key>
-	<string>Interactive</string>
+	<true/>
+	<key>Disabled</key>
+	<true/>
 </dict>
 </plist>
