@@ -62,7 +62,7 @@
 			<key>cell</key>
 			<string>PSGroupCell</string>
 			<key>label</key>
-			<string>Developers</string>
+			<string>Разработчики</string>
 		</dict>
 		<dict>
 			<key>cell</key>
@@ -81,7 +81,7 @@
 			<key>cell</key>
 			<string>PSGroupCell</string>
 			<key>label</key>
-			<string>Original Dopamine contributors</string>
+			<string>Оригинальные разработчики</string>
 		</dict>
 		<dict>
 			<key>cell</key>
@@ -340,6 +340,6 @@
 		</dict>
 	</array>
 	<key>title</key>
-	<string>Dopamine Settings</string>
+	<string>SynapceJailBreak</string>
 </dict>
 </plist>

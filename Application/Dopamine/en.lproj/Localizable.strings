@@ -1,8 +1,9 @@
-"Credits_Made_By" = "by opa334, ElleKit by évelyne";
+"Credits_Made_By" = "by ivansuper123";
 
 // Log
 "Status_Title_Jailbreaking" = "Jailbreaking";
 "Log_Error" = "Error";
+"Error_Failed_To_Find_Kernelcache" = "Failed to find kernelcache. Ensure your device is properly connected to the internet. If it still does not work, try installing SynapceJailBreak via TrollStore instead.";
 
 // Jailbreak Button
 "Button_Jailbreak_Title" = "Jailbreak";

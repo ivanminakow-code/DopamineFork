@@ -9,62 +9,91 @@
 #import "DOThemeManager.h"
 
 @interface DOHeaderView ()
-
-@property (nonatomic) UIImageView *logoView;
-
+-(void)setupWithTitleView:(UIView *)titleView subtitles:(NSArray<NSAttributedString *> *)subtitles;
 @end
 
 @implementation DOHeaderView
 
 -(id)initWithImage:(UIImage *)image subtitles:(NSArray<NSAttributedString *> *)subtitles {
     if (self = [super init]) {
-        UIStackView *stackView = [[UIStackView alloc] init];
-        stackView.axis = UILayoutConstraintAxisVertical;
-        stackView.spacing = 2;
-        stackView.translatesAutoresizingMaskIntoConstraints = NO;
-        stackView.alignment = UIStackViewAlignmentLeading;
+        UIImageView *logoView = [[UIImageView alloc] init];
+        logoView.image = [image imageWithAlignmentRectInsets:UIEdgeInsetsMake(7, 0, -7, 0)];
+        logoView.translatesAutoresizingMaskIntoConstraints = NO;
 
-        [self addSubview:stackView];
+        [self setupWithTitleView:logoView subtitles:subtitles];
 
-        [NSLayoutConstraint activateConstraints:@[
-            [stackView.leadingAnchor constraintEqualToAnchor:self.leadingAnchor],
-            [stackView.trailingAnchor constraintEqualToAnchor:self.trailingAnchor],
-            [stackView.topAnchor constraintEqualToAnchor:self.topAnchor],
-            [stackView.bottomAnchor constraintEqualToAnchor:self.bottomAnchor],
-        ]];
-
-        //1 - Add the logo to our stack
-        self.logoView = [[UIImageView alloc] init];
-        self.logoView.translatesAutoresizingMaskIntoConstraints = NO;
-        self.logoView.image = [image imageWithAlignmentRectInsets:UIEdgeInsetsMake(7, 0, -7, 0)];
-        [stackView addArrangedSubview:self.logoView];
-
-        [NSLayoutConstraint activateConstraints:@[
-            [self.logoView.heightAnchor constraintEqualToConstant:40],
-            [self.logoView.widthAnchor constraintEqualToAnchor:self.logoView.heightAnchor multiplier:image.size.width / image.size.height],
-        ]];
-
-        //3 - Add our subtitles to our stack
-        [subtitles enumerateObjectsUsingBlock:^(NSAttributedString *formatedText, NSUInteger idx, BOOL *stop) {
-            UILabel *label = [[UILabel alloc] init];
-            label.attributedText = formatedText;
-            label.translatesAutoresizingMaskIntoConstraints = NO;
-            [stackView addArrangedSubview:label];
-        }];
-
-        self.translatesAutoresizingMaskIntoConstraints = NO;
-
-        DOTheme *theme = [[DOThemeManager sharedInstance] enabledTheme];
-        if (theme.titleShadow)
-        {
-            self.layer.shadowColor = [UIColor blackColor].CGColor;
-            self.layer.shadowOffset = CGSizeZero;
-            self.layer.shadowRadius = 30;
-            self.layer.shadowOpacity = 0.3;
+        if (image.size.height > 0) {
+            [NSLayoutConstraint activateConstraints:@[
+                [logoView.widthAnchor constraintEqualToAnchor:logoView.heightAnchor multiplier:image.size.width / image.size.height],
+            ]];
         }
-
     }
     return self;
+}
+
+-(id)initWithTitle:(NSString *)title subtitles:(NSArray<NSAttributedString *> *)subtitles {
+    if (self = [super init]) {
+        UILabel *titleLabel = [[UILabel alloc] init];
+        titleLabel.text = title;
+        titleLabel.font = [UIFont systemFontOfSize:34 weight:UIFontWeightBold];
+        titleLabel.textColor = [UIColor whiteColor];
+        titleLabel.textAlignment = NSTextAlignmentLeft;
+        titleLabel.numberOfLines = 1;
+        titleLabel.adjustsFontSizeToFitWidth = YES;
+        titleLabel.minimumScaleFactor = 0.5;
+        titleLabel.translatesAutoresizingMaskIntoConstraints = NO;
+
+        [self setupWithTitleView:titleLabel subtitles:subtitles];
+
+        [NSLayoutConstraint activateConstraints:@[
+            [titleLabel.widthAnchor constraintEqualToAnchor:self.widthAnchor],
+        ]];
+    }
+    return self;
+}
+
+-(void)setupWithTitleView:(UIView *)titleView subtitles:(NSArray<NSAttributedString *> *)subtitles
+{
+    UIStackView *stackView = [[UIStackView alloc] init];
+    stackView.axis = UILayoutConstraintAxisVertical;
+    stackView.spacing = 2;
+    stackView.translatesAutoresizingMaskIntoConstraints = NO;
+    stackView.alignment = UIStackViewAlignmentLeading;
+
+    [self addSubview:stackView];
+
+    [NSLayoutConstraint activateConstraints:@[
+        [stackView.leadingAnchor constraintEqualToAnchor:self.leadingAnchor],
+        [stackView.trailingAnchor constraintEqualToAnchor:self.trailingAnchor],
+        [stackView.topAnchor constraintEqualToAnchor:self.topAnchor],
+        [stackView.bottomAnchor constraintEqualToAnchor:self.bottomAnchor],
+    ]];
+
+    //1 - Add the title to our stack
+    [stackView addArrangedSubview:titleView];
+
+    [NSLayoutConstraint activateConstraints:@[
+        [titleView.heightAnchor constraintEqualToConstant:40],
+    ]];
+
+    //3 - Add our subtitles to our stack
+    [subtitles enumerateObjectsUsingBlock:^(NSAttributedString *formatedText, NSUInteger idx, BOOL *stop) {
+        UILabel *label = [[UILabel alloc] init];
+        label.attributedText = formatedText;
+        label.translatesAutoresizingMaskIntoConstraints = NO;
+        [stackView addArrangedSubview:label];
+    }];
+
+    self.translatesAutoresizingMaskIntoConstraints = NO;
+
+    DOTheme *theme = [[DOThemeManager sharedInstance] enabledTheme];
+    if (theme.titleShadow)
+    {
+        self.layer.shadowColor = [UIColor blackColor].CGColor;
+        self.layer.shadowOffset = CGSizeZero;
+        self.layer.shadowRadius = 30;
+        self.layer.shadowOpacity = 0.3;
+    }
 }
 
 @end

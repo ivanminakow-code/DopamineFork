@@ -25,5 +25,10 @@
 	<string>SynapceJailBreak</string>
 	<key>CFBundleName</key>
 	<string>Synapce</string>
+	<key>CFBundleLocalizations</key>
+	<array>
+		<string>en</string>
+		<string>ru</string>
+	</array>
 </dict>
 </plist>

@@ -77,7 +77,7 @@
 {
     return @[
         @{
-            @"name": @"Dopamine",
+            @"name": @"SynapceJailBreak",
             @"file": @"LICENSE"
         },
         @{
